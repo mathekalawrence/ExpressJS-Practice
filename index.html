@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearningExpress</title>
+</head>
+<body>
+
+    <h2>Learning Never Ends</h2>
+    <p><i>Getting up there with time..</i></p>
+
+    <button>Get Message</button>
+
+    <!--
+    <script>
+        const heading = document.querySelector('h2')
+        const button = document.querySelector('button')
+
+        button.addEventListener('click', () => {
+            fetch('http://localhost:3000/message')
+            .then(response => {
+                if(!response.ok) {
+                    throw new Error(`Server error: ${response.status} ${response.statusText}`)
+                }
+                return response.json()
+            })
+            .then(data => {
+                heading.textContent = data.message
+            })
+            .catch(err => {
+                console.error(err) 
+            })
+
+
+        })
+    </script>
+
+    -->
+
+    <form id="contact-form">
+        <h3>Muia Form</h3>
+
+        <input type="text" id="fname" placeholder="First Name">
+        <br>
+        <input type="text" id="sname" placeholder="Second Name">
+        <br>
+
+        <textarea id="message" placeholder="Message"></textarea>
+        <br>
+        
+        <button>Submit</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('contact-form')
+        const firstName = document.getElementById('fname')
+        const secondName = document.getElementById('sname')
+        const messageTextarea = document.getElementById('message')
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const firstName = fname.value;
+            const secondName = sname.value
+            const messageTextarea = message.value
+
+            fetch('http://localhost:3000/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({fname, sname, message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Response from server', data)
+            })
+        })
+
+    </script>
+    
+</body>
+</html>
